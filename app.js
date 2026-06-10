@@ -771,15 +771,19 @@
   var HELP_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><path d="M12 18h.01"/></svg>';
   // PRD F10: "Need help?" stays the owner's primary action (they can't fix code),
   // but compact. Create a ticket / Dismiss are the working actions.
+  var DISMISS_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg>';
+  var RESTORE_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M3 13a9 9 0 1 0 3-7.7L3 7"/></svg>';
+  // The working actions: Create/Open ticket (primary) + Dismiss issue (explicit secondary).
+  // Need help? demoted to tertiary.
   function renderFoot(issue) {
     var dismiss = issue.status === 'dismissed'
-      ? '<button class="btn btn--ghost" id="footRestore" type="button">Restore issue</button>'
-      : '<button class="btn btn--ghost" id="footDismiss" type="button">Dismiss</button>';
+      ? '<button class="btn" id="footRestore" type="button">' + RESTORE_ICON + 'Restore issue</button>'
+      : '<button class="btn" id="footDismiss" type="button" title="Not a real problem? Remove it from this report.">' + DISMISS_ICON + 'Dismiss issue</button>';
     var jira = issue.jira
-      ? '<button class="btn" id="footOpen" type="button">' + jiraMarkSm() + 'Open ticket</button>'
-      : '<button class="btn" id="footCreate" type="button">' + jiraMarkSm() + 'Create a ticket</button>';
-    var help = '<button class="btn btn--primary btn--sm" id="footHelp" type="button">' + HELP_ICON + 'Need help?</button>';
-    return dismiss + jira + help;
+      ? '<button class="btn btn--primary" id="footOpen" type="button">' + jiraMarkSm() + 'Open ticket</button>'
+      : '<button class="btn btn--primary" id="footCreate" type="button">' + jiraMarkSm() + 'Create a ticket</button>';
+    var help = '<button class="btn btn--ghost btn--sm" id="footHelp" type="button">' + HELP_ICON + 'Need help?</button>';
+    return dismiss + help + jira;
   }
   function wireFoot(issue) {
     var h = byId('footHelp'); if (h) h.addEventListener('click', function () { toast('Help request sent. We’ll email you with instructions.'); });

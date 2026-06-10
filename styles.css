@@ -476,7 +476,7 @@ body {
 .reco__t { font-size: var(--t-base); line-height: 1.55; color: var(--text); max-width: 58ch; }
 
 .drill__foot { padding: var(--s-md) var(--s-lg); border-top: 1px solid var(--border); display: flex; align-items: center; gap: var(--s-sm); background: var(--surface); }
-.drill__foot .btn--ghost { margin-right: auto; }
+.drill__foot .btn:first-child { margin-right: auto; }
 .drill__foot-note { font-size: var(--t-xs); color: var(--text-3); padding: 0 var(--s-lg) var(--s-md); }
 
 /* ── Jira ticket flyout ────────────────────────────────────────────────────── */
