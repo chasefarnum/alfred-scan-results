@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alfred — Scan Results · discoveryseniorliving.com</title>
+  <meta name="description" content="Alfred Scan Results — redesigned diagnostic view (concept)." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <!-- Inter Tight (UI) + Geist Mono (numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- AG Grid Community 34.3.x (UMD global `agGrid`, Theming API — no CSS theme needed) -->
+  <script src="https://cdn.jsdelivr.net/npm/ag-grid-community@34.3.1/dist/ag-grid-community.min.js"></script>
+  <!-- AG Charts Community 13.3.1 (UMD global `agCharts`) — pinned: v13 axes API is an object -->
+  <script src="https://cdn.jsdelivr.net/npm/ag-charts-community@13.3.1/dist/umd/ag-charts-community.js"></script>
+
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+
+  <div class="shell">
+
+    <!-- ── Top nav bar (matches apps/frontend top-nav-bar) ─────────────────── -->
+    <header class="topnav">
+      <div class="topnav__left">
+        <svg class="wordmark" role="img" aria-label="Alfred" width="101" height="28" viewBox="0 0 101 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(0 0)"><path fill="var(--crimson)" d="M21.642 4.764c-1.733-0.87-3.634-1.514-4.816-1.877l0.157-1.002c0.006-0.046 0.009-0.091 0.008-0.136 0.018-0.061 0.03-0.126 0.03-0.192 0-0.937-1.364-1.176-2.019-1.29-0.985-0.173-2.285-0.267-3.662-0.267-1.377 0-2.679 0.095-3.662 0.267-0.656 0.114-2.019 0.353-2.019 1.29 0 0.067 0.013 0.131 0.03 0.194 0 0.045 0 0.091 0.008 0.136l0.157 1.002c-1.182 0.361-3.083 1.006-4.817 1.876-0.634 0.318-1.037 0.982-1.037 1.71 0 15.256 7.344 20.007 10.588 21.36 0.465 0.213 0.995 0.219 1.464 0.016 3.224-1.33 10.628-6.058 10.628-21.376 0-0.728-0.403-1.393-1.038-1.711z m-18.949 9.695c-0.534-2.25-0.85-4.89-0.85-7.985 0.633-0.318 1.295-0.604 1.932-0.857 0.508 1.93 0.671 5.756-1.082 8.84l0 0.002z m10.118 10.903c-0.173-0.202-0.27-0.462-0.269-0.732-0.001-0.508 0.334-0.95 0.812-1.073 0.478-0.123 0.975 0.106 1.206 0.554-0.547 0.467-1.132 0.885-1.747 1.249l-0.002 0.002z m0.801-2.783c-0.592 0-1.072-0.495-1.072-1.105 0-0.611 0.479-1.105 1.072-1.105 0.592 0 1.071 0.494 1.071 1.105 0 0.611-0.479 1.105-1.071 1.105z m0-3.156c-0.592 0-1.072-0.495-1.072-1.105 0-0.611 0.479-1.105 1.072-1.105 0.592 0 1.071 0.494 1.071 1.105 0 0.611-0.479 1.105-1.071 1.105z m0-3.156c-0.592 0-1.072-0.494-1.072-1.105 0-0.611 0.479-1.105 1.072-1.105 0.592 0 1.071 0.494 1.071 1.105 0 0.611-0.479 1.105-1.071 1.105z m2.979-8.692l0.243 1.005-0.94-0.364-1.602-0.621-2.622 6.186 0 12.317c0 0.187-0.147 0.339-0.329 0.339-0.182 0-0.329-0.152-0.329-0.339l0-2.474c-0.275-0.033-0.699-0.1-1.127-0.231-1.317-0.404-1.594-1.088-1.594-1.592 0-0.504 0.219-0.76 0.378-0.949 0.141-0.167 0.234-0.278 0.234-0.573 0-0.345-0.181-0.435-0.743-0.621-0.569-0.188-1.398-0.468-1.548-1.587-1.164-0.137-2.069-1.156-2.069-2.394 0-1.015 0.608-1.881 1.467-2.237-0.072-0.111-0.11-0.241-0.11-0.375 0-0.374 0.294-0.679 0.658-0.679l0.712 0c0.363 0 0.658 0.305 0.658 0.679 0 0.15-0.047 0.286-0.126 0.398 0.83 0.37 1.413 1.221 1.413 2.215 0 1.192-0.839 2.181-1.942 2.374 0.113 0.635 0.551 0.783 1.088 0.961 0.534 0.178 1.201 0.4 1.201 1.267 0 0.549-0.229 0.82-0.397 1.019-0.134 0.159-0.216 0.255-0.216 0.504 0 0.719 1.296 1.038 2.064 1.138l0-9.142-2.628-6.204-1.6 0.621-0.939 0.364 0.243-1.005 0.413-1.704-0.396-1.521c-0.022-0.054-0.041-0.113-0.05-0.175l-0.006-0.042-0.216-0.829 0.091 0.033 0.85 0.307 0.704 0.254-0.162-1.028c0.691 0.184 1.49 0.319 2.356 0.395l0.139 1.081c0.363-0.389 0.853-0.626 1.375-0.666l-0.151-1.178-0.005-0.037c-0.047-0.356-0.332-0.628-0.68-0.648-0.763-0.042-1.484-0.133-2.118-0.263 0.759-0.11 1.801-0.196 3.106-0.196 1.304 0 2.348 0.086 3.105 0.196-0.635 0.13-1.355 0.221-2.118 0.263-0.348 0.02-0.633 0.292-0.679 0.648l-0.006 0.037-0.151 1.178c0.53 0.04 1.016 0.283 1.375 0.666l0.139-1.081c0.866-0.076 1.665-0.211 2.356-0.395l-0.149 0.95 0.692-0.175 0.851-0.307 0.091-0.032-0.216 0.828-0.007 0.042c-0.009 0.063-0.028 0.12-0.05 0.175l-0.396 1.52 0.413 1.704 0.002 0z m3.394 6.888c-1.756-3.087-1.594-6.918-1.084-8.847 0.638 0.252 1.301 0.539 1.936 0.858 0 3.096-0.317 5.739-0.852 7.989z"/></g>
+          <g transform="translate(6.048 4.135)"><path fill="var(--crimson)" d="M10.525 0.217c0.023-0.055 0.041-0.112 0.05-0.175l0.007-0.042-0.043 0.164-0.014 0.053z m-10.525-0.217l0.007 0.042c0.009 0.061 0.028 0.12 0.05 0.175l-0.013-0.053-0.044-0.164z m1.652 11.882l-0.821 0c-0.182 0-0.329-0.152-0.329-0.339l0-1.347c0-0.188 0.147-0.34 0.329-0.34 0.182 0 0.329 0.152 0.329 0.34l0 1.007 0.492 0c0.182 0 0.329 0.152 0.329 0.34 0 0.187-0.147 0.339-0.329 0.339z"/></g>
+          <g transform="translate(6.6 4.158)"><path fill="var(--crimson)" d="M6.251 1.165c-0.219-0.645-0.812-1.108-1.511-1.108-0.699 0-1.293 0.463-1.511 1.108l-3.229-1.165 0.446 1.71-0.446 1.84 3.242-1.258c0.229 0.625 0.812 1.069 1.497 1.069 0.684 0 1.268-0.445 1.496-1.069l3.242 1.258-0.446-1.84 0.446-1.71-3.229 1.165 0.003 0z"/></g>
+          <g transform="translate(29.631 3.898)"><path fill="var(--heading)" d="M5.971 1.93933l-5.971 17.06101 3.507 0 1.085-3.25101 6.595 0 1.086 3.25101 3.53 0-5.97-17.06101-3.862 0z m-0.464 11.072l2.384-7.136 2.384 7.136-4.768 0z m16.409 3.203c-0.284 0-0.529-0.09-0.734-0.269-0.206-0.18-0.308-0.448-0.308-0.807l0-14.226-3.341 0 0 14.44601c0 0.913 0.178 1.65 0.533 2.212 0.355 0.562 0.813 0.97 1.374 1.222 0.561 0.253 1.134 0.379 1.718 0.379 0.711 0 1.343-0.146 1.895-0.44l-0.616-2.615c-0.142 0.065-0.315 0.098-0.521 0.09799z m6.895-11.464c0-0.506 0.095-0.893 0.284-1.162 0.19-0.268 0.447-0.452 0.77-0.549 0.324-0.098 0.699-0.147 1.126-0.147l0-2.884c-0.822-0.033-1.572 0.032-2.251 0.195-0.679 0.163-1.264 0.428-1.753 0.794-0.49 0.367-0.869 0.848-1.138 1.443-0.268 0.594-0.402 1.324-0.402 2.187l0 0.831-1.517 0 0 2.836 1.517 0 0 10.70601 3.364 0 0-10.70601 2.322 0 0-2.836-2.322 0 0-0.708z m7.819 3.813l0-3.105-3.341 0 0 13.54201 3.341 0 0-6.33101c0-0.847 0.142-1.556 0.426-2.126 0.285-0.571 0.676-1.003 1.173-1.296 0.498-0.293 1.054-0.44 1.67-0.44 0.143 0 0.281 0.004 0.415 0.012 0.134 0.009 0.273 0.037 0.415 0.086l0-3.618c-0.995 0-1.852 0.294-2.571 0.88-0.719 0.587-1.228 1.385-1.528 2.396z m15.412 6.856c-0.416 0.316-0.875 0.568-1.362 0.74601-0.487 0.178-1 0.269-1.516 0.269-0.601 0-1.161-0.102-1.683-0.30601-0.521-0.204-0.959-0.493-1.315-0.86799-0.355-0.375-0.57999-0.782-0.675-1.222 0.047 0 0.146 0.004 0.296 0.01199 0.15 0.008 0.32 0.013 0.51 0.013 0.189 0 0.355 0.008 0.497 0.02401 0.901 0.033 1.817-0.012 2.749-0.13401 0.932-0.123 1.788-0.351 2.57-0.685 0.782-0.334 1.41-0.786 1.884-1.357 0.474-0.57 0.711-1.279 0.711-2.126 0-0.652-0.146-1.255-0.439-1.809-0.292-0.554-0.702-1.031-1.232-1.43-0.529-0.399-1.141-0.709-1.836-0.929-0.695-0.22-1.437-0.33-2.227-0.33-0.932 0-1.81601 0.167-2.654 0.501-0.837 0.334-1.579 0.811-2.227 1.43-0.647 0.62-1.153 1.361-1.516 2.225-0.363 0.863-0.545 1.825-0.545 2.884 0 1.059 0.178 1.96 0.533 2.799 0.355 0.839 0.853 1.56 1.493 2.16301 0.639 0.603 1.39 1.067 2.251 1.39299 0.86 0.326 1.796 0.489 2.807 0.48901 0.822 0 1.611-0.106 2.369-0.31801 0.758-0.211 1.477-0.545 2.133-0.98999 0.663-0.448 1.248-1.014 1.753-1.698l-2.298-1.78501c-0.269 0.375-0.61201 0.721-1.031 1.039z m-6.219-5.573c0.316-0.546 0.75399-0.99 1.315-1.332 0.561-0.342 1.204-0.513 1.931-0.513 0.458 0 0.865 0.077 1.22 0.232 0.355 0.155 0.64 0.358 0.853 0.611 0.213 0.252 0.32 0.542 0.32 0.868 0 0.391-0.138 0.713-0.415 0.965-0.276 0.253-0.64 0.448-1.09 0.587-0.45 0.138-0.94 0.232-1.469 0.281-0.529 0.049-1.054 0.073-1.575 0.073-0.316 0-0.616-0.008-0.901-0.024-0.284-0.017-0.521-0.033-0.71-0.049 0.031-0.587 0.205-1.153 0.521-1.699z m21.18201-8.934l0 7.504c-0.348-0.978-0.909-1.744-1.683-2.298-0.774-0.554-1.68201-0.831-2.72401-0.831-1.153 0-2.172 0.298-3.057 0.892-0.884 0.595-1.579 1.414-2.085 2.457-0.505 1.043-0.758 2.241-0.758 3.59301 0 1.353 0.25299 2.53 0.758 3.58099 0.506 1.051 1.201 1.874 2.085 2.46901 0.885 0.595 1.904 0.892 3.057 0.892 1.042 0 1.95001-0.277 2.72401-0.831 0.774-0.554 1.335-1.328 1.683-2.322l0 1.149c0 0.554 0.15799 0.998 0.47299 1.33199 0.316 0.334 0.743 0.501 1.28 0.50101l1.611 0 0-18.08801-3.36399 0z m-0.48601 13.444c-0.324 0.586-0.74599 1.035-1.26799 1.344-0.521 0.31-1.09 0.465-1.70601 0.465-0.616 0-1.14101-0.155-1.67-0.465-0.529-0.309-0.956-0.758-1.279-1.344-0.324-0.587-0.486-1.296-0.486-2.12699 0-0.831 0.162-1.564 0.486-2.15101 0.323-0.586 0.75-1.03 1.279-1.332 0.529-0.301 1.08601-0.452 1.67-0.452 0.616 0 1.185 0.151 1.70601 0.452 0.522 0.302 0.94399 0.746 1.26799 1.332 0.324 0.587 0.48601 1.304 0.48601 2.15101 0 0.848-0.16201 1.54-0.48601 2.12699z"/></g>
+        </svg>
+        <button class="orgsel" type="button">
+          <span class="orgsel__dot"></span>
+          <span class="orgsel__text">
+            <span class="orgsel__eyebrow">Organization</span>
+            <span class="orgsel__name">Discovery Senior Living</span>
+          </span>
+          <svg class="orgsel__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div class="topnav__right">
+        <button class="topnav__theme" type="button" aria-label="Theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="topnav__user" type="button" aria-label="User menu">
+          <span class="topnav__avatar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+          <span class="topnav__name">Chase Farnum</span>
+        </button>
+        <span class="topnav__divider" aria-hidden="true">|</span>
+        <span class="topnav__time">8:24 AM</span>
+      </div>
+    </header>
+
+    <div class="shell__body">
+
+      <!-- ── Sidebar (matches logged-in-sidebar) ───────────────────────────── -->
+      <aside class="sidebar">
+        <div class="sidebar__section">
+          <button class="sitepicker" type="button">
+            <span class="sitepicker__avatar">
+              <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M41.8845 109.264H0V49.1688H41.8845V109.264Z" fill="#C2D7EE"/>
+                <path d="M109.264 109.264H50.0793V67.3794H109.264V109.264Z" fill="#153A64"/>
+                <path d="M109.264 60.0952H67.3794V0H109.264V60.0952Z" fill="#6DA9DC"/>
+                <path d="M59.6399 41.8845H0V0H59.6399V41.8845Z" fill="#2172B9"/>
+              </svg>
+            </span>
+            <span class="sitepicker__text">
+              <span class="sitepicker__eyebrow">Discovery Senior Living</span>
+              <span class="sitepicker__name">discoveryseniorliving.com</span>
+            </span>
+            <svg class="sitepicker__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <p class="sidebar__label">NAVIGATION</p>
+          <nav class="sidebar__nav" aria-label="Sidebar">
+            <a class="navitem" href="#">
+              <span class="navitem__thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+              <span>Overview</span>
+            </a>
+            <a class="navitem navitem--active" href="#" aria-current="page">
+              <span class="navitem__thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9l-8 13.9A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.2l-8-13.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+              <span>Scan Results</span>
+            </a>
+            <a class="navitem" href="#">
+              <span class="navitem__thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+              <span>Schedule</span>
+            </a>
+            <a class="navitem" href="#">
+              <span class="navitem__thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+              <span>Site Settings</span>
+            </a>
+            <a class="navitem" href="#">
+              <span class="navitem__thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/><path d="M9 9v.01M9 12v.01M9 15v.01"/></svg></span>
+              <span>Organization Settings</span>
+            </a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- ── Page content ──────────────────────────────────────────────────── -->
+      <main class="shell__content">
+        <div class="shell__inner">
+
+    <!-- ── Header ──────────────────────────────────────────────────────────── -->
+    <header class="head">
+      <div>
+        <div class="head__crumb">
+          <span>Scan Results</span><span class="head__sep">›</span><b>Report</b>
+          <span class="head__site" id="siteName">discoveryseniorliving.com</span>
+        </div>
+        <h1>Scan Results</h1>
+        <p class="head__meta" id="scanMeta"></p>
+      </div>
+      <div class="head__actions">
+        <button class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.66 0 3.22.45 4.56 1.24"/></svg>
+          Submit Support Ticket
+        </button>
+        <button class="btn btn--primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          Download PDF Report
+        </button>
+      </div>
+    </header>
+
+    <!-- ── COMMAND CENTER (dark band: verdict + diagnostics charts) ─────────── -->
+    <section class="cmd" id="cmd"></section>
+
+    <!-- ── PRIORITY QUEUE (reasoned featured cards) ─────────────────────────── -->
+    <section class="section">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>Priority queue</p>
+          <h2 class="section__title">Your action plan</h2>
+        </div>
+        <span class="section__hint">Ranked by a priority score: severity, reach, audience, and trend</span>
+      </div>
+      <div class="pq" id="priorityQueue"></div>
+    </section>
+
+    <!-- ── All issues (AG Grid) ────────────────────────────────────────────── -->
+    <section class="section">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Full report</p>
+          <h2 class="section__title">All issues</h2>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="search" type="text" placeholder="Search issues…" aria-label="Search issues" />
+        </label>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="gridwrap">
+        <div id="issuesGrid"></div>
+      </div>
+    </section>
+
+        </div><!-- /.shell__inner -->
+      </main><!-- /.shell__content -->
+    </div><!-- /.shell__body -->
+  </div><!-- /.shell -->
+
+  <!-- ── Ticket flyout (Jira-flavored) ─────────────────────────────────────── -->
+  <div class="scrim" id="scrim" data-open="false"></div>
+  <aside class="drill" id="drill" data-open="false" data-mode="view" aria-hidden="true" aria-label="Ticket detail">
+    <div class="drill__head">
+      <div class="drill__topbar">
+        <span class="jira-proj" id="drillProj">
+          <span class="jira-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l10 10-10 10L2 12z" fill="#2684FF"/><path d="M12 7.5l4.5 4.5-4.5 4.5-4.5-4.5z" fill="#fff" fill-opacity=".9"/></svg></span>
+          <span id="drillProjText">DSL board</span>
+        </span>
+        <button class="drill__close" id="drillClose" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <h3 class="drill__title" id="drillTitle"></h3>
+      <div class="drill__meta" id="drillMeta"></div>
+    </div>
+    <div class="drill__body" id="drillBody"></div>
+    <div class="drill__foot" id="drillFoot"></div>
+  </aside>
+
+  <!-- toast -->
+  <div class="toast" id="toast" data-show="false"></div>
+
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
